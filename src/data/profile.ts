@@ -459,6 +459,52 @@ export const work: WorkItem[] = [
     url: 'https://omdimlanetzach.co.il/',
   },
   {
+    id: 9,
+    name: 'Maagar Dan — school teaching-unit archive',
+    nameHe: 'מאגר דן — ארכיון מערכי שיעור לתיכון חדש תל אביב',
+    status: 'production',
+    summary: {
+      en: 'A private, Hebrew-first archive where the school\'s teachers upload, find and download teaching units, built in memory of Dan Ariel. Uploads go through a per-subject coordinator approval queue before they are published.',
+      he: 'ארכיון פרטי בעברית שבו מורי בית הספר מעלים, מוצאים ומורידים מערכי שיעור, לזכרו של דן אריאל. כל מערך עובר אישור של רכז/ת תחום הדעת לפני פרסום.',
+    },
+    engineering: [
+      {
+        en: 'Access is enforced in Postgres, not in the UI: Row Level Security on every table and an allowlist checked by the database, because the anon key ships in the browser bundle and route guards alone would leave the REST API open. A dedicated SQL suite proves the gate for anonymous, non-allowlisted, allowlisted and revoked accounts.',
+        he: 'ההרשאות נאכפות ב-Postgres ולא ב-UI: RLS על כל טבלה ורשימת מורשים שנבדקת במסד הנתונים, כי מפתח ה-anon נשלח לדפדפן ו-route guards לבדם היו משאירים את ה-REST API פתוח. חבילת בדיקות SQL ייעודית מוכיחה את השער לאנונימי, למחובר שאינו מורשה, למורשה ולמי שהרשאתו בוטלה.',
+      },
+      {
+        en: 'Hebrew search without an external vendor: a normalisation function plus pg_trgm trigram matching, so a query like "והמחלוקת" still finds "מחלוקת" through prefixes and inflections.',
+        he: 'חיפוש עברי בלי ספק חיצוני: פונקציית נרמול ו-pg_trgm, כך שחיפוש "והמחלוקת" מוצא גם "מחלוקת" למרות תחיליות ונטיות.',
+      },
+      {
+        en: 'Files live in private storage buckets behind 60-second signed URLs; soft-deleted units and orphaned tags are purged by authenticated Vercel cron jobs, storage objects included.',
+        he: 'הקבצים בבאקטים פרטיים מאחורי קישורים חתומים ל-60 שניות; מערכים שנמחקו ותגיות יתומות מנוקים ב-cron מאומת של Vercel, כולל אובייקטי האחסון.',
+      },
+      {
+        en: 'The data layer is tested against a real Postgres (44 SQL checks) and the upload path end to end (17 checks: validation, signed upload, signed download, counters, file cap).',
+        he: 'שכבת הנתונים נבדקת מול Postgres אמיתי (44 בדיקות SQL) ומסלול ההעלאה נבדק מקצה לקצה (17 בדיקות: ולידציה, העלאה ושליפה חתומות, מונים ותקרת קבצים).',
+      },
+    ],
+    flow: [
+      'Google sign-in',
+      'Allowlist (RLS)',
+      'Upload → private bucket',
+      'Coordinator approval',
+      'Published + searchable',
+      'Signed download',
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'Supabase Postgres', 'Row Level Security', 'pg_trgm', 'Supabase Storage', 'Resend', 'Vercel Cron', 'Tailwind CSS'],
+    images: [
+      '/maagar1.png', // search with subject / year / tag filters
+      '/maagar2.png', // Hebrew search: prefixed query still matches
+      '/maagar3.png', // unit page: files, links, approval
+      '/maagar4.png', // upload form with progress steps
+      '/maagar5.png', // browse by grade
+      '/maagar6.png', // admin overview + maintenance jobs
+    ],
+    url: 'https://maagar-dan-tichon-hadash.vercel.app/',
+  },
+  {
     id: 8,
     name: 'Blue Labratory — agent research platform',
     nameHe: 'Blue Labratory — פלטפורמת מחקר מבוססת סוכנים',
