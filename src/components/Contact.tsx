@@ -16,7 +16,6 @@ const Contact = () => {
   const [formData, setFormData] = useState<FormData>({ name: '', email: '', message: '' });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
 
   const validate = (): boolean => {
     const next: FormErrors = {};
@@ -45,10 +44,12 @@ const Contact = () => {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (status === 'sending') return;
+
+    setStatus('idle');
     if (!validate()) return;
 
     setStatus('sending');
-    setErrorMessage('');
 
     try {
       const response = await fetch('/api/contact', {
@@ -56,24 +57,17 @@ const Contact = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-      const data = await response.json().catch(() => ({}));
+      const result = await response.json();
 
-      if (response.ok) {
+      if (response.ok && result?.success === true && result.id) {
         setStatus('success');
         setFormData({ name: '', email: '', message: '' });
         setErrors({});
       } else {
         setStatus('error');
-        setErrorMessage(data.error || t('contact.error'));
       }
     } catch {
       setStatus('error');
-      setErrorMessage(t('contact.error'));
-    } finally {
-      setTimeout(() => {
-        setStatus('idle');
-        setErrorMessage('');
-      }, 5000);
     }
   };
 
@@ -98,7 +92,7 @@ const Contact = () => {
   ].filter(Boolean) as Array<{ key: string; label: string; href: string; icon: typeof Mail }>;
 
   return (
-    <section id="contact" className="scroll-mt-20 border-t border-line py-14 sm:py-20">
+    <section id="contact" tabIndex={-1} className="scroll-mt-20 border-t border-line py-14 sm:py-20">
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
         <h2 className="eyebrow mb-8">{t('sections.contact')}</h2>
 
@@ -202,7 +196,7 @@ const Contact = () => {
               {status === 'error' && (
                 <span className="inline-flex items-center gap-2 text-red-600">
                   <AlertCircle className="h-4 w-4" aria-hidden />
-                  {errorMessage || t('contact.error')}
+                  {t('contact.error')}
                 </span>
               )}
             </p>

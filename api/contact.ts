@@ -1,6 +1,14 @@
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+type ContactRequest = {
+  method?: string;
+  body?: Partial<Record<'name' | 'email' | 'message', unknown>> | null;
+};
+
+type ContactResponse = {
+  status(code: number): ContactResponse;
+  json(body: object): void;
+};
 
 /** Submitted values land in an HTML email body, so they must not carry markup. */
 const escapeHtml = (value: string) =>
@@ -10,16 +18,18 @@ const escapeHtml = (value: string) =>
       ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char] as string,
   );
 
-export default async function handler(req: any, res: any) {
+export default async function handler(req: ContactRequest, res: ContactResponse) {
   // Only allow POST requests
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
   try {
-    const { name, email, message } = req.body;
+    const body = req.body;
+    const name = typeof body?.name === 'string' ? body.name.trim() : '';
+    const email = typeof body?.email === 'string' ? body.email.trim() : '';
+    const message = typeof body?.message === 'string' ? body.message.trim() : '';
 
-    // Validation
     if (!name || !email || !message) {
       return res.status(400).json({ error: 'All fields are required' });
     }
@@ -36,11 +46,18 @@ export default async function handler(req: any, res: any) {
       message: escapeHtml(message),
     };
 
-    // Send email using Resend
-    const data = await resend.emails.send({
-      from: 'Portfolio Contact <onboarding@resend.dev>', // Update this with your verified domain
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.error('RESEND_API_KEY is missing');
+      return res.status(503).json({ error: 'Email delivery is unavailable' });
+    }
+
+    const resend = new Resend(apiKey);
+    const { data, error } = await resend.emails.send({
+      from: process.env.RESEND_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>',
       to: ['itamar.fullstack@gmail.com'],
-      subject: `New Contact Form Submission from ${name}`,
+      replyTo: email,
+      subject: 'New portfolio contact form submission',
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #2563eb;">New Contact Form Submission</h2>
@@ -56,18 +73,15 @@ export default async function handler(req: any, res: any) {
       text: `New Contact Form Submission\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
     });
 
-    return res.status(200).json({ 
-      success: true, 
-      message: 'Email sent successfully',
-      id: data.id 
-    });
+    if (error || !data?.id) {
+      console.error('Resend did not accept the message:', error?.name ?? 'missing message ID');
+      return res.status(502).json({ error: 'Failed to send email' });
+    }
 
-  } catch (error: any) {
-    console.error('Error sending email:', error);
-    return res.status(500).json({ 
-      error: 'Failed to send email',
-      details: error.message 
-    });
+    return res.status(200).json({ success: true, id: data.id });
+  } catch (error) {
+    console.error('Contact form delivery failed:', error instanceof Error ? error.name : 'Unknown error');
+    return res.status(500).json({ error: 'Failed to send email' });
   }
 }
 

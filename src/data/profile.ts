@@ -52,8 +52,8 @@ export const identity = {
  * Every claim here must be traceable to an entry in `experience` below.
  */
 export const professionalSummary: Bilingual = {
-  en: 'Previously served as a software engineer in IDF Unit 81, where I built backend services in Python and FastAPI, multi-step data-processing workflows on Kubernetes including GPU-accelerated stages, and internal production web systems. Comfortable across the full delivery path — data model and API design, implementation, containerisation, CI/CD and GitOps deployment. Separately architect and operate a production platform for a nonprofit as its sole engineer. Currently deepening distributed systems, operating systems, networking, message queues and system design fundamentals.',
-  he: 'שירתתי כמהנדס תוכנה ביחידה 81, שם בניתי שירותי backend ב-Python ו-FastAPI, workflows רב-שלביים לעיבוד מידע מעל Kubernetes כולל שלבים מואצי-GPU, ומערכות web פנימיות ב-production. עבדתי לאורך כל מסלול האספקה — תכנון מודל נתונים ו-API, מימוש, קונטיינרים, CI/CD ופריסה בגישת GitOps. במקביל מתכנן ומתפעל פלטפורמת production עבור עמותה כמהנדס יחיד. כרגע מעמיק במערכות מבוזרות, מערכות הפעלה, רשתות, תורי הודעות ותכנון מערכות.',
+  en: 'Previously served as a software engineer in IDF Unit 81, where I built backend services in Python and FastAPI, multi-step data-processing workflows on Kubernetes including GPU-accelerated stages, and internal production web systems. Comfortable across the full delivery path — data model and API design, implementation, containerisation, CI/CD and GitOps deployment. My cloud infrastructure experience includes AWS serverless workflows and infrastructure as code with Terraform. I also architect and operate a production platform for a nonprofit as its sole engineer. Currently deepening distributed systems, operating systems, networking, message queues and system design fundamentals.',
+  he: 'שירתתי כמהנדס תוכנה ביחידה 81, שם בניתי שירותי backend ב-Python ו-FastAPI, workflows רב-שלביים לעיבוד מידע מעל Kubernetes כולל שלבים מואצי-GPU, ומערכות web פנימיות ב-production. עבדתי לאורך כל מסלול האספקה — תכנון מודל נתונים ו-API, מימוש, קונטיינרים, CI/CD ופריסה בגישת GitOps. הניסיון שלי בתשתיות ענן כולל תהליכי serverless ב-AWS ותשתית כקוד עם Terraform. במקביל אני מתכנן ומתפעל פלטפורמת production עבור עמותה כמהנדס יחיד. כרגע מעמיק במערכות מבוזרות, מערכות הפעלה, רשתות, תורי הודעות ותכנון מערכות.',
 };
 
 export const links = {
@@ -722,10 +722,11 @@ export const skills: Array<{ label: Bilingual; items: string[] }> = [
       'Argo Workflows',
       'ArgoCD',
       'Docker',
-      'AWS (Lambda, S3, Cognito, DynamoDB, CDK)',
+      'AWS (Lambda, Step Functions, S3, Cognito, DynamoDB, CloudFront, Amplify, CDK)',
+      'Amazon Location Service',
       'Google Cloud / Firebase',
       'Cloudflare Workers',
-      'Terraform',
+      'Terraform (Infrastructure as Code)',
       'GitHub Actions / GitLab CI',
     ],
   },

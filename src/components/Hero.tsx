@@ -8,7 +8,7 @@ const Hero = () => {
 
   const ctas = [
     { key: 'resume', to: '/resume', icon: FileText, primary: true },
-    { key: 'email', href: `mailto:${links.email}`, icon: Mail },
+    { key: 'email', href: '#contact', icon: Mail },
     links.github ? { key: 'github', href: links.github, icon: Github, external: true } : null,
     links.linkedin ? { key: 'linkedin', href: links.linkedin, icon: Linkedin, external: true } : null,
   ].filter(Boolean) as Array<{

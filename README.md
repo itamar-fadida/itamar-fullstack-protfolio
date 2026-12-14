@@ -39,4 +39,6 @@ api/contact.ts        Vercel function — contact form via Resend
 
 ## Environment
 
-`RESEND_API_KEY` is required for the contact form. See `.env.example`.
+`RESEND_API_KEY` is required for the contact form. Set `RESEND_FROM_EMAIL` to a
+sender on a domain verified in Resend if delivery needs to reach an address
+other than the Resend account owner's email. See `.env.example`.
