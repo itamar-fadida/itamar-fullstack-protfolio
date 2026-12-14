@@ -97,6 +97,7 @@ const Work = () => {
 
                 <p className="prose-body mt-2 text-sm">{pick(item.summary)}</p>
 
+                {item.engineering.length > 0 && (
                 <ul className="mt-3 space-y-1.5">
                   {item.engineering.map((line, i) => (
                     <li key={i} className="prose-body flex gap-2.5 text-sm">
@@ -105,6 +106,7 @@ const Work = () => {
                     </li>
                   ))}
                 </ul>
+                )}
 
                 {item.flow && (
                   <ol className="mt-4 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-2xs text-faint">
