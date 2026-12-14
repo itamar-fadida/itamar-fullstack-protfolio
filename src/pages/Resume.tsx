@@ -74,12 +74,6 @@ const Resume = () => {
                 </a>
               </li>
             ))}
-            <li className="flex items-center gap-3">
-              <span aria-hidden className="text-line">
-                |
-              </span>
-              <span>{pick(identity.location)}</span>
-            </li>
           </ul>
         </header>
 

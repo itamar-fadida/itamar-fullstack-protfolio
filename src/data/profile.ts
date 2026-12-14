@@ -40,12 +40,11 @@ export const identity = {
     he: 'מהנדס תוכנה — Backend ותשתיות',
   } as Bilingual,
   /** Four high-signal facts, shown as a single line under the title. */
-  signals: ['IDF Unit 81', 'Python', 'TypeScript', 'Kubernetes', 'FastAPI'],
+  signals: ['Python', 'TypeScript', 'Kubernetes', 'FastAPI'],
   intro: {
-    en: 'Software Engineer at IDF Unit 81, building backend services, multi-step data-processing workflows on Kubernetes, and internal production web systems — from schema and API design through containerisation, CI/CD and deployment.',
-    he: 'מהנדס תוכנה ביחידה 81, בונה שירותי backend, workflows רב-שלביים לעיבוד מידע מעל Kubernetes ומערכות web פנימיות ב-production — מתכנון סכמות ו-APIs ועד קונטיינרים, CI/CD ופריסה.',
+    en: 'Previously served as a software engineer in IDF Unit 81, where I built backend services, multi-step data-processing workflows on Kubernetes, and internal production web systems — from schema and API design through containerisation, CI/CD and deployment.',
+    he: 'שירתתי כמהנדס תוכנה ביחידה 81, שם בניתי שירותי backend, workflows רב-שלביים לעיבוד מידע מעל Kubernetes ומערכות web פנימיות ב-production — מתכנון סכמות ו-APIs ועד קונטיינרים, CI/CD ופריסה.',
   } as Bilingual,
-  location: { en: 'Tel Aviv District, Israel', he: 'מחוז תל אביב, ישראל' } as Bilingual,
 };
 
 /**
@@ -53,8 +52,8 @@ export const identity = {
  * Every claim here must be traceable to an entry in `experience` below.
  */
 export const professionalSummary: Bilingual = {
-  en: 'Software Engineer at IDF Unit 81 building backend services in Python and FastAPI, multi-step data-processing workflows on Kubernetes including GPU-accelerated stages, and internal production web systems. Comfortable across the full delivery path — data model and API design, implementation, containerisation, CI/CD and GitOps deployment. Separately architect and operate a production platform for a nonprofit as its sole engineer. Currently deepening distributed systems, operating systems, networking, message queues and system design fundamentals.',
-  he: 'מהנדס תוכנה ביחידה 81: בונה שירותי backend ב-Python ו-FastAPI, workflows רב-שלביים לעיבוד מידע מעל Kubernetes כולל שלבים מואצי-GPU, ומערכות web פנימיות ב-production. עובד לאורך כל מסלול האספקה — תכנון מודל נתונים ו-API, מימוש, קונטיינרים, CI/CD ופריסה בגישת GitOps. במקביל מתכנן ומתפעל פלטפורמת production עבור עמותה כמהנדס יחיד. כרגע מעמיק במערכות מבוזרות, מערכות הפעלה, רשתות, תורי הודעות ותכנון מערכות.',
+  en: 'Previously served as a software engineer in IDF Unit 81, where I built backend services in Python and FastAPI, multi-step data-processing workflows on Kubernetes including GPU-accelerated stages, and internal production web systems. Comfortable across the full delivery path — data model and API design, implementation, containerisation, CI/CD and GitOps deployment. Separately architect and operate a production platform for a nonprofit as its sole engineer. Currently deepening distributed systems, operating systems, networking, message queues and system design fundamentals.',
+  he: 'שירתתי כמהנדס תוכנה ביחידה 81, שם בניתי שירותי backend ב-Python ו-FastAPI, workflows רב-שלביים לעיבוד מידע מעל Kubernetes כולל שלבים מואצי-GPU, ומערכות web פנימיות ב-production. עבדתי לאורך כל מסלול האספקה — תכנון מודל נתונים ו-API, מימוש, קונטיינרים, CI/CD ופריסה בגישת GitOps. במקביל מתכנן ומתפעל פלטפורמת production עבור עמותה כמהנדס יחיד. כרגע מעמיק במערכות מבוזרות, מערכות הפעלה, רשתות, תורי הודעות ותכנון מערכות.',
 };
 
 export const links = {
@@ -79,19 +78,19 @@ export const experience: Role[] = [
       en: 'IDF — Intelligence & Technology Division, Unit 81',
       he: 'צה"ל — אגף המודיעין והטכנולוגיה, יחידה 81',
     },
-    period: { en: '2024 — Present', he: '2024 — היום' },
+    period: { en: '2024 — Nov 2026', he: '2024 — נובמבר 2026' },
     summary: {
-      en: 'Backend services, data-processing workflows and internal web systems used operationally by other teams. Work spans the whole delivery path: API and data model design, implementation, containerisation, CI/CD and GitOps deployment across environments.',
-      he: 'שירותי backend, workflows לעיבוד מידע ומערכות web פנימיות בשימוש תפעולי של צוותים אחרים. העבודה מכסה את כל מסלול האספקה: תכנון API ומודל נתונים, מימוש, קונטיינרים, CI/CD ופריסה בגישת GitOps בין סביבות.',
+      en: 'Backend services, data-processing workflows and internal web systems used operationally by other teams. Work spanned the whole delivery path: API and data model design, implementation, containerisation, CI/CD and GitOps deployment across environments.',
+      he: 'שירותי backend, workflows לעיבוד מידע ומערכות web פנימיות בשימוש תפעולי של צוותים אחרים. העבודה כללה את כל מסלול האספקה: תכנון API ומודל נתונים, מימוש, קונטיינרים, CI/CD ופריסה בגישת GitOps בין סביבות.',
     },
     bullets: [
       {
-        en: 'Build and maintain backend microservices in Python and FastAPI over PostgreSQL and MongoDB, exposing authenticated internal APIs over HTTP, WebSocket and Server-Sent Events so clients can follow long-running work as it progresses instead of polling for a result.',
-        he: 'בונה ומתחזק micro-services ב-Python ו-FastAPI מעל PostgreSQL ו-MongoDB, עם APIs פנימיים מאובטחים מעל HTTP, WebSocket ו-Server-Sent Events, כך שלקוחות עוקבים אחרי עבודה ארוכה תוך כדי ריצתה במקום לתשאל אותה שוב ושוב.',
+        en: 'Built and maintained backend microservices in Python and FastAPI over PostgreSQL and MongoDB, exposing authenticated internal APIs over HTTP, WebSocket and Server-Sent Events so clients can follow long-running work as it progresses instead of polling for a result.',
+        he: 'בניתי ותחזקתי micro-services ב-Python ו-FastAPI מעל PostgreSQL ו-MongoDB, עם APIs פנימיים מאובטחים מעל HTTP, WebSocket ו-Server-Sent Events, כך שלקוחות עוקבים אחרי עבודה ארוכה תוך כדי ריצתה במקום לתשאל אותה שוב ושוב.',
       },
       {
-        en: 'Design data-processing pipelines as multi-step Argo Workflows on OpenShift — each stage a separate containerised step with explicit inputs and outputs, so stages can be re-run, replaced or scheduled independently.',
-        he: 'מתכנן pipelines לעיבוד מידע כ-Argo Workflows רב-שלביים מעל OpenShift — כל שלב הוא step נפרד בקונטיינר עם קלט ופלט מפורשים, כך שניתן להריץ מחדש, להחליף או לתזמן כל שלב בנפרד.',
+        en: 'Designed data-processing pipelines as multi-step Argo Workflows on OpenShift — each stage a separate containerised step with explicit inputs and outputs, so stages can be re-run, replaced or scheduled independently.',
+        he: 'תכננתי pipelines לעיבוד מידע כ-Argo Workflows רב-שלביים מעל OpenShift — כל שלב הוא step נפרד בקונטיינר עם קלט ופלט מפורשים, כך שניתן להריץ מחדש, להחליף או לתזמן כל שלב בנפרד.',
       },
       // TODO(itamar): sharpen this once you can say what the GPU stages actually do
       // (model inference? media/signal processing? training?) and roughly how much
@@ -99,20 +98,20 @@ export const experience: Role[] = [
       // per run" is an engineering claim — and this is a strong differentiator for
       // infrastructure roles, so it is worth the detail.
       {
-        en: 'Build and run GPU-accelerated processing stages inside those workflows, scheduling GPU workloads on the cluster alongside ordinary CPU steps.',
-        he: 'בונה ומריץ שלבי עיבוד מואצי-GPU בתוך אותם workflows, ומתזמן עומסי GPU בקלאסטר לצד שלבי CPU רגילים.',
+        en: 'Built and ran GPU-accelerated processing stages inside those workflows, scheduling GPU workloads on the cluster alongside ordinary CPU steps.',
+        he: 'בניתי והרצתי שלבי עיבוד מואצי-GPU בתוך אותם workflows, ותזמנתי עומסי GPU בקלאסטר לצד שלבי CPU רגילים.',
       },
       {
-        en: 'Own the deployment lifecycle of the services I build: container images, CI/CD pipelines and declarative GitOps delivery with ArgoCD across multiple environments.',
-        he: 'אחראי על מחזור הפריסה של השירותים שאני בונה: image-ים, pipelines של CI/CD ופריסה דקלרטיבית ב-GitOps עם ArgoCD בין מספר סביבות.',
+        en: 'Managed the deployment lifecycle of the services I built: container images, CI/CD pipelines and declarative GitOps delivery with ArgoCD across multiple environments.',
+        he: 'ניהלתי את מחזור הפריסה של השירותים שבניתי: image-ים, pipelines של CI/CD ופריסה דקלרטיבית ב-GitOps עם ArgoCD בין מספר סביבות.',
       },
       {
-        en: 'Replace recurring manual operational processes with automated workflows, turning ad-hoc human steps into repeatable, triggerable jobs.',
-        he: 'מחליף תהליכים תפעוליים ידניים חוזרים ב-workflows אוטומטיים, והופך שלבים אנושיים אד-הוק ל-jobs חוזרים וניתנים להפעלה.',
+        en: 'Replaced recurring manual operational processes with automated workflows, turning ad-hoc human steps into repeatable, triggerable jobs.',
+        he: 'החלפתי תהליכים תפעוליים ידניים חוזרים ב-workflows אוטומטיים, והפכתי שלבים אנושיים אד-הוק ל-jobs חוזרים וניתנים להפעלה.',
       },
       {
-        en: 'Deliver features end to end — where a system needs an operator-facing interface I also build it in React, TypeScript and Vite (Redux / Zustand), so a change ships from data model to UI without a handoff.',
-        he: 'מספק פיצ\'רים מקצה לקצה — כשמערכת דורשת ממשק למשתמש התפעולי אני בונה גם אותו ב-React, TypeScript ו-Vite (Redux / Zustand), כך שפיצ\'ר עובר ממודל הנתונים ועד ה-UI ללא העברה בין אנשים.',
+        en: 'Delivered features end to end, from data models to operator-facing interfaces built with React, TypeScript and Vite (Redux / Zustand).',
+        he: 'סיפקתי פיצ\'רים מקצה לקצה, ממודלי הנתונים ועד ממשקים למשתמשים תפעוליים שבניתי ב-React, TypeScript ו-Vite (Redux / Zustand).',
       },
     ],
     stack: [

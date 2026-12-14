@@ -25,19 +25,12 @@ const Hero = () => {
 
   return (
     <header className="mx-auto w-full max-w-page px-5 pb-16 pt-20 sm:px-8 sm:pb-20 sm:pt-28">
-      {/* Location is metadata, not a section label — kept neutral so the blue
-          stays reserved for section headings and the primary action. */}
-      <p className="mb-5 font-mono text-2xs uppercase tracking-[0.18em] text-faint">
-        {pick(identity.location)}
-      </p>
-
       <h1 className="text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
         {pick(identity.name)}
       </h1>
 
       <p className="mt-3 text-xl font-medium text-ink sm:text-2xl">{pick(identity.title)}</p>
 
-      {/* The five facts a screener should absorb before reading a sentence. */}
       <ul className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-xs text-muted">
         {identity.signals.map((signal, i) => (
           <li key={signal} className="flex items-center gap-2">

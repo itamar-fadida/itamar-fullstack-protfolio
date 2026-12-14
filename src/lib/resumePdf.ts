@@ -88,7 +88,6 @@ export async function buildResumePdf(): Promise<jsPDFType> {
     links.linkedin ? links.linkedin.replace(/^https?:\/\//, '') : null,
     links.github ? links.github.replace(/^https?:\/\//, '') : null,
     links.site.replace(/^https?:\/\//, ''),
-    identity.location.en,
   ].filter(Boolean) as string[];
 
   doc.setFontSize(8.5);
